@@ -260,7 +260,7 @@
       <strong>Storyboard</strong>
       Scenenumrene herunder matcher storyboardet 1:1 — tjek altid scenenummeret før optagelse.
     </div>
-    <a href="https://drive.google.com/file/d/1umFXkUGRvb0rHVyz8c2Sq9vN3pc1c4BS/view?usp=drive_link" target="_blank" rel="noopener">Åbn storyboard ↗</a>
+    <a href="https://drive.google.com/file/d/1a3T-P2yboezw8yyzHv3iJNVWhNGBu55w/view?usp=sharing" target="_blank" rel="noopener">Åbn storyboard ↗</a>
   </div>
 
   <div class="name-select">
@@ -359,15 +359,21 @@ const scenes = [
   {num:"12", time:"16:30", name:"Værelse 111", where:"Værelse 111",
    roles:[{letter:"F", desc:"Gæst på værelset", gender:"Ikke specificeret"}]},
 
-  {num:"—", time:"17:15–17:45", name:"Pause", where:"Crew pause", pause:true},
+  {num:"14", time:"17:00", name:"Udenfor", where:"Udenfor hotellet",
+   roles:[
+     {letter:"C", desc:"Går ind i hotellet (går igen)", gender:"Ikke specificeret", reused:true},
+     {letter:"F", desc:"Går ind i hotellet (går igen)", gender:"Ikke specificeret", reused:true}
+   ]},
 
-  {num:"13A–13C", time:"17:45–20:30", name:"Restaurant", where:"Restaurant",
+  {num:"—", time:"17:30–18:15", name:"Pause", where:"Crew pause", pause:true},
+
+  {num:"13A–13C", time:"18:15–20:30", name:"Restaurant", where:"Restaurant",
    noActors:true, propsNote:"3 retter skal være klar til optagelse — ingen statister/skuespillere i disse scener, kun mad/styling."},
 ];
 
 const crew = [
   {job:"Producer", name:"Michael Koba", tel:"+298 591011", email:"michael@kovboyfilm.com",
-   note:"Cast er vokset fra 3 til 6 navngivne roller (A–F) plus et helt rohold til Scene 11. Få Ann Krista til at låse rohold-antallet med roklubben hurtigst muligt."},
+   note:"Cast er vokset fra 3 til 6 navngivne roller (A–F) plus et helt rohold til Scene 11. Scene 14 (17:00, udenfor) er bekræftet — C og F går igen fra tidligere scener."},
   {job:"Filmmaker", name:"Thomas Koba", tel:"+298 213457", email:"thomas@kovboyfilm.com",
    note:"Storyboardet matcher scenenumrene i planen — brug det som rettesnor for shotlisten gennem dagen."},
   {job:"Lys og foto", name:"Hans Petur Hansen", tel:"+298 296652", email:"",
