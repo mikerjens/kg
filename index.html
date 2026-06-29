@@ -71,7 +71,9 @@
     margin:0 0 6px;
     font-weight:400;
     letter-spacing:.01em;
+    transition:opacity .15s ease;
   }
+  h1:hover{opacity:.8;}
   .meta-row{
     display:flex;
     flex-wrap:wrap;
@@ -247,7 +249,7 @@
 
 <header>
   <div class="eyebrow">Kovboy Film · Produktionsdag</div>
-  <h1>Hotel KG</h1>
+  <h1 onclick="goHome()" style="cursor:pointer;" title="Tilbage til toppen">Hotel KG</h1>
   <div class="meta-row">
     <div><span class="label">Dato</span>Tirsdag 30. juni</div>
     <div><span class="label">Tid</span>10:00 – 20:30 <span style="opacity:.6;">(første scene 11:00)</span></div>
@@ -530,6 +532,12 @@ function showYou(value){
   if(el) el.classList.add('highlight');
   card.style.display='block';
   card.innerHTML = `<strong>${person.name}:</strong> ${person.note}`;
+}
+
+function goHome(){
+  document.getElementById('nameSelect').value = "";
+  showYou("");
+  window.scrollTo({top:0, behavior:'smooth'});
 }
 
 render();
