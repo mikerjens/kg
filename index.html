@@ -6,28 +6,57 @@
 <title>HOTEL KG — Produktionsportal</title>
 <style>
   :root{
-    --navy:#10202E;
-    --navy-deep:#0A161F;
-    --gold:#C8A24A;
-    --cream:#F3EEE3;
-    --red:#9A3324;
+    --navy:#2B1B11;
+    --navy-deep:#190F09;
+    --gold:#C68A42;
+    --gold-deep:#9C6A2E;
+    --cream:#EDE0C7;
+    --red:#9C3B2A;
     --green:#3E5C3A;
-    --line:rgba(243,238,227,0.14);
+    --line:rgba(237,224,199,0.13);
+    --grain-opacity:0.05;
   }
   *{box-sizing:border-box;}
+  html{background:var(--navy-deep);}
   body{
     margin:0;
-    background:var(--navy-deep);
+    position:relative;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(198,138,66,0.07), transparent 55%),
+      radial-gradient(ellipse at 50% 110%, rgba(0,0,0,0.55), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.10) 0px, transparent 1.5px, transparent 3px),
+      linear-gradient(115deg, #1F140C 0%, #190F09 45%, #150C07 100%);
     color:var(--cream);
     font-family:'Iowan Old Style','Georgia',serif;
     -webkit-font-smoothing:antialiased;
   }
+  body::after{
+    content:'';
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:999;
+    opacity:var(--grain-opacity);
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size:160px 160px;
+  }
   .util{font-family:'Helvetica Neue',Arial,sans-serif;}
+
+  .film-strip{
+    height:14px;
+    background:#0F0A06;
+    background-image:repeating-linear-gradient(90deg, var(--cream) 0 7px, transparent 7px 24px);
+    background-position:center;
+    opacity:.45;
+  }
 
   header{
     padding:36px 24px 24px;
     border-bottom:1px solid var(--line);
-    background:linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    background:
+      linear-gradient(180deg, rgba(198,138,66,0.05) 0%, transparent 40%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
   }
   .eyebrow{
     font-family:'Helvetica Neue',Arial,sans-serif;
@@ -57,17 +86,26 @@
   .storyboard-banner{
     margin-top:20px;
     padding:16px 18px;
-    background:var(--gold);
+    background:linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
     color:var(--navy-deep);
     display:flex;
     align-items:center;
     justify-content:space-between;
     gap:14px;
     flex-wrap:wrap;
-    border-radius:2px;
+    border-radius:3px;
     font-family:'Helvetica Neue',Arial,sans-serif;
+    box-shadow:0 6px 16px rgba(0,0,0,0.35);
+    position:relative;
+    overflow:hidden;
   }
-  .storyboard-banner .sb-text{font-size:14px;}
+  .storyboard-banner::before{
+    content:'';
+    position:absolute;inset:0;
+    background-image:repeating-linear-gradient(90deg, rgba(0,0,0,0.05) 0 1px, transparent 1px 4px);
+    pointer-events:none;
+  }
+  .storyboard-banner .sb-text{font-size:14px;position:relative;}
   .storyboard-banner .sb-text strong{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:2px;}
   .storyboard-banner a{
     background:var(--navy-deep);
@@ -78,6 +116,8 @@
     letter-spacing:.05em;
     border-radius:2px;
     white-space:nowrap;
+    position:relative;
+    border:1px solid rgba(237,224,199,0.2);
   }
   .storyboard-banner a:hover{opacity:.85;}
 
@@ -89,7 +129,7 @@
   }
 
   #youCard{
-    margin-top:16px;padding:14px 16px;background:rgba(200,162,74,0.1);
+    margin-top:16px;padding:14px 16px;background:rgba(198,138,66,0.12);
     border-left:3px solid var(--gold);font-family:'Helvetica Neue',Arial,sans-serif;
     font-size:14px;line-height:1.5;display:none;max-width:640px;
   }
@@ -111,9 +151,14 @@
     font-family:'Helvetica Neue',Arial,sans-serif;margin:44px 0 16px;
     display:flex;align-items:center;gap:14px;
   }
-  .section-title::after{content:'';flex:1;height:1px;background:var(--line);}
+  .section-title::after{
+    content:'';
+    flex:1;
+    height:3px;
+    background-image:repeating-linear-gradient(90deg, var(--line) 0 5px, transparent 5px 11px);
+  }
 
-  .scene{border:1px solid var(--line);margin-bottom:14px;background:rgba(243,238,227,0.02);}
+  .scene{border:1px solid var(--line);margin-bottom:14px;background:rgba(237,224,199,0.025);}
   .scene.no-actors{opacity:.55;}
   .scene.pause{border-style:dashed;opacity:.5;}
   .scene-head{
@@ -145,6 +190,9 @@
     display:flex;align-items:center;justify-content:center;background:var(--gold);color:var(--navy-deep);font-size:12px;flex:none;
   }
   .role-letter.reused{background:transparent;border:1px solid var(--gold);color:var(--gold);}
+  .role-letter.group{
+    width:auto;height:auto;border-radius:3px;padding:3px 8px;font-size:11px;white-space:nowrap;
+  }
   .role-status{font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:2px;}
   .status-missing{background:rgba(154,51,36,0.25);color:#E8A99A;}
   .no-actors-tag{
@@ -176,7 +224,7 @@
 
   .contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
   .contact-card{border:1px solid var(--line);padding:16px;font-family:'Helvetica Neue',Arial,sans-serif;}
-  .contact-card.highlight{border-color:var(--gold);background:rgba(200,162,74,0.07);}
+  .contact-card.highlight{border-color:var(--gold);background:rgba(198,138,66,0.09);}
   .contact-card .job{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
   .contact-card .name{font-size:17px;font-family:'Iowan Old Style',Georgia,serif;margin-bottom:8px;}
   .contact-card a{color:var(--cream);text-decoration:none;display:block;font-size:13px;opacity:.85;margin-bottom:2px;}
@@ -195,12 +243,14 @@
 </head>
 <body>
 
+<div class="film-strip"></div>
+
 <header>
   <div class="eyebrow">Kovboy Film · Produktionsdag</div>
   <h1>Hotel KG</h1>
   <div class="meta-row">
     <div><span class="label">Dato</span>Tirsdag 30. juni</div>
-    <div><span class="label">Tid</span>10:00 – 20:30</div>
+    <div><span class="label">Tid</span>10:00 – 20:30 <span style="opacity:.6;">(første scene 11:00)</span></div>
     <div><span class="label">Sted</span>Hotel KG, Klaksvík</div>
     <div><span class="label">Crew</span>Thomas Koba · Hans Petur Hansen · Michael Koba · Olivur Koba</div>
   </div>
@@ -210,7 +260,7 @@
       <strong>Storyboard</strong>
       Scenenumrene herunder matcher storyboardet 1:1 — tjek altid scenenummeret før optagelse.
     </div>
-    <a href="https://drive.google.com/file/d/1pF4tv78Wtr6P3uloOrBYd0hauKpEvjdC/view?usp=sharing" target="_blank" rel="noopener">Åbn storyboard ↗</a>
+    <a href="https://drive.google.com/file/d/1umFXkUGRvb0rHVyz8c2Sq9vN3pc1c4BS/view?usp=drive_link" target="_blank" rel="noopener">Åbn storyboard ↗</a>
   </div>
 
   <div class="name-select">
@@ -246,7 +296,7 @@
 
   <div class="section-title">Statist- og skuespilleroversigt</div>
   <p class="util" style="font-size:13px;opacity:.7;line-height:1.6;max-width:680px;">
-    Kun 3 roller i denne version af planen — markant ned fra tidligere udkast. A (bartender) går igen i Scene 2.
+    6 navngivne roller (A–F) plus et helt rohold til Kappróðrarbátur-scenen i Scene 11 (7–9 personer). A, B, C og D går igen flere gange — se hvilke scener under "Scene(r)".
   </p>
   <table class="roster" id="rosterTable"></table>
 
@@ -256,6 +306,7 @@
 </main>
 
 <footer>Hotel KG · Kovboy Film · Opdateret automatisk fra produktionsplan</footer>
+<div class="film-strip"></div>
 
 <script>
 const scenes = [
@@ -265,22 +316,48 @@ const scenes = [
   {num:"2", time:"11:30", name:'"Bar & chairs"', where:"Bar",
    roles:[
      {letter:"A", desc:"Bartender (går igen)", gender:"Mand/kvinde", reused:true},
-     {letter:"B", desc:"Person", gender:"Ikke specificeret"}
+     {letter:"B", desc:"Person", gender:"Ikke specificeret"},
+     {letter:"C", desc:"Person", gender:"Ikke specificeret"}
    ]},
 
   {num:"3", time:"12:00", name:"Atrium", where:"Atrium", noActors:true},
-  {num:"4", time:"12:30", name:"3. sal", where:"3. sal", noActors:true},
-  {num:"5", time:"13:00", name:"Trappe, 2. sal", where:"Trappe, 2. sal", noActors:true},
-  {num:"6", time:"13:30", name:"Atrium", where:"Atrium", noActors:true},
-  {num:"7", time:"14:00", name:"Atrium, 3. sal", where:"Atrium / 3. sal", noActors:true},
-  {num:"8", time:"14:30", name:"Atrium, 3. sal", where:"Atrium / 3. sal", noActors:true},
-  {num:"9", time:"15:00", name:"Atrium, 3. sal", where:"Atrium / 3. sal", noActors:true},
+
+  {num:"4", time:"12:30", name:"3. sal", where:"3. sal",
+   roles:[{letter:"C", desc:"Ses kun på fødderne, går forbi (går igen)", gender:"Ikke specificeret", reused:true}]},
+
+  {num:"5", time:"13:00", name:"Trappe, 2. sal", where:"Trappe, 2. sal",
+   roles:[{letter:"D", desc:"Går op ad trappen, ses på ryggen", gender:"Ikke specificeret"}]},
+
+  {num:"6", time:"13:30", name:"Atrium", where:"Atrium",
+   roles:[
+     {letter:"B", desc:"Går på etagerne (går igen)", gender:"Ikke specificeret", reused:true},
+     {letter:"C", desc:"Går på etagerne (går igen)", gender:"Ikke specificeret", reused:true},
+     {letter:"D", desc:"Går på etagerne (går igen)", gender:"Ikke specificeret", reused:true}
+   ]},
+
+  {num:"7", time:"14:00", name:"Atrium, 3. sal", where:"Atrium / 3. sal",
+   roles:[{letter:"E", desc:"Går på gangen", gender:"Ikke specificeret"}]},
+
+  {num:"8", time:"14:30", name:"Atrium, 3. sal", where:"Atrium / 3. sal",
+   roles:[
+     {letter:"B", desc:"Går igen", gender:"Ikke specificeret", reused:true},
+     {letter:"E", desc:"Går igen", gender:"Ikke specificeret", reused:true}
+   ]},
+
+  {num:"9", time:"15:00", name:"Atrium, 3. sal", where:"Atrium / 3. sal",
+   roles:[
+     {letter:"A", desc:"Bartender (går igen)", gender:"Mand/kvinde", reused:true},
+     {letter:"C", desc:"Går igen", gender:"Ikke specificeret", reused:true}
+   ]},
+
   {num:"10", time:"15:30", name:"Trappe, 2. sal", where:"Trappe, 2. sal", noActors:true},
-  {num:"11", time:"16:00", name:"Gang, 2. sal", where:"Gang, 2. sal", noActors:true},
+
+  {num:"11", time:"16:00", name:"Kappróðrarbátur udenfor", where:"Udenfor / kaj",
+   roles:[{letter:"Bådhold", desc:"Kappróðrarbátur — rohold til sportsscene", gender:"7–9 personer", isGroup:true}],
+   flag:"Ny scene-type — kræver et helt rohold (7–9 personer pr. bátur). Tjek med roklubben hvor mange I faktisk kan stille med, så tallet kan låses fast."},
 
   {num:"12", time:"16:30", name:"Værelse 111", where:"Værelse 111",
-   roles:[{letter:"C", desc:"Gæst på værelset", gender:"Ikke specificeret"}],
-   flag:"Gæsten har ikke et bogstav i kildedokumentet — sat til C her, ret hvis I bruger et andet."},
+   roles:[{letter:"F", desc:"Gæst på værelset", gender:"Ikke specificeret"}]},
 
   {num:"—", time:"17:15–17:45", name:"Pause", where:"Crew pause", pause:true},
 
@@ -290,15 +367,15 @@ const scenes = [
 
 const crew = [
   {job:"Producer", name:"Michael Koba", tel:"+298 591011", email:"michael@kovboyfilm.com",
-   note:"Planen er skåret kraftigt ned — kun 3 roller (A, B, C) tilbage at caste. Scenenumrene matcher nu storyboardet uden huller."},
+   note:"Cast er vokset fra 3 til 6 navngivne roller (A–F) plus et helt rohold til Scene 11. Få Ann Krista til at låse rohold-antallet med roklubben hurtigst muligt."},
   {job:"Filmmaker", name:"Thomas Koba", tel:"+298 213457", email:"thomas@kovboyfilm.com",
    note:"Storyboardet matcher scenenumrene i planen — brug det som rettesnor for shotlisten gennem dagen."},
   {job:"Lys og foto", name:"Hans Petur Hansen", tel:"+298 296652", email:"",
-   note:"Lang dag uden skuespillere fra Scene 3–11 — god tid til lys-opsætning på 3. sal og trapperne."},
+   note:"Flere statister på etagerne fra Scene 4–9 — koordiner med Olivur om hvem der er hvor, da B, C og D går igen."},
   {job:"Runner", name:"Olivur Koba", tel:"+298 262924", email:"",
-   note:"Hold styr på bartenderen (A) til Scene 1+2, og sørg for de 3 retter er klar til aftenens restaurantscener."},
+   note:"Hold styr på A, B, C og D, som går igen i flere scener, og sørg for de 3 retter er klar til aftenens restaurantscener."},
   {job:"Statister og location ansvarlig", name:"Ann Krista í Dali", tel:"+298 287541", email:"annkrista@gistogvist.fo",
-   note:"Kun 3 roller at finde nu: bartender (A), person (B) og gæst på værelse 111 (C). Ingen i sort tøj."},
+   note:"6 roller (A–F) plus et rohold på 7–9 personer til Kappróðrarbátur-scenen i Scene 11. Ingen i sort tøj."},
 ];
 
 function uniqueRoster(){
@@ -307,7 +384,7 @@ function uniqueRoster(){
     (s.roles||[]).forEach(r=>{
       const key = r.letter;
       if(!seen[key]){
-        seen[key] = {letter:r.letter, desc:r.desc.replace(" (går igen)",""), gender:r.gender, scenes:[s.num]};
+        seen[key] = {letter:r.letter, desc:r.desc.replace(" (går igen)",""), gender:r.gender, scenes:[s.num], isGroup:!!r.isGroup};
       } else {
         seen[key].scenes.push(s.num);
       }
@@ -324,8 +401,8 @@ function render(){
   document.getElementById('summaryBar').innerHTML = `
     <div class="summary-cell"><div class="num">${scenes.length-1}</div><div class="lbl">Scener</div></div>
     <div class="summary-cell"><div class="num">${actingScenes}</div><div class="lbl">Scener m. skuespillere</div></div>
-    <div class="summary-cell alert"><div class="num">${total}</div><div class="lbl">Roller mangler navn</div></div>
-    <div class="summary-cell"><div class="num">10:00–21:00</div><div class="lbl">Samlet dag</div></div>
+    <div class="summary-cell alert"><div class="num">${total}</div><div class="lbl">Roller mangler navn (+rohold)</div></div>
+    <div class="summary-cell"><div class="num">10:00–20:30</div><div class="lbl">Samlet dag</div></div>
   `;
 
   document.getElementById('scheduleWrap').innerHTML = scenes.map(s=>{
@@ -347,7 +424,7 @@ function render(){
         <div class="roles">
           ${s.roles.map(r=>`
             <div class="role-pill">
-              <span class="role-letter ${r.reused?'reused':''}">${r.letter}</span>
+              <span class="role-letter ${r.reused?'reused':''} ${r.isGroup?'group':''}">${r.letter}</span>
               <span>${r.desc} — ${r.gender}</span>
               <span class="role-status status-missing">Mangler</span>
             </div>
@@ -376,7 +453,7 @@ function render(){
     <tr><th>Bogstav</th><th>Rolle</th><th>Køn</th><th>Scene(r)</th><th>Status</th></tr>
     ${roster.map(r=>`
       <tr>
-        <td><span class="role-letter" style="position:relative;top:2px;">${r.letter}</span></td>
+        <td><span class="role-letter ${r.isGroup?'group':''}" style="position:relative;top:2px;">${r.letter}</span></td>
         <td>${r.desc}</td>
         <td>${r.gender}</td>
         <td>${r.scenes.join(', ')}</td>
