@@ -296,7 +296,7 @@
 
   <div class="section-title">Statist- og skuespilleroversigt</div>
   <p class="util" style="font-size:13px;opacity:.7;line-height:1.6;max-width:680px;">
-    6 navngivne roller (A–F) plus et helt rohold til Kappróðrarbátur-scenen i Scene 11 (7–9 personer). A, B, C og D går igen flere gange — se hvilke scener under "Scene(r)".
+    6 navngivne roller (A–F) plus et helt rohold til Kappróðrarbátur-scenen i Scene 11 (7–9 personer). A, B, C og D går igen flere gange — se hvilke scener under "Scene(r)". <strong style="color:var(--gold);">Mødetid</strong> er tidspunktet for den enkeltes første scene — planlæg gerne 20-30 min før til hår/makeup/styling, så de står klar i kostume når kameraet ruller.
   </p>
   <table class="roster" id="rosterTable"></table>
 
@@ -390,7 +390,7 @@ function uniqueRoster(){
     (s.roles||[]).forEach(r=>{
       const key = r.letter;
       if(!seen[key]){
-        seen[key] = {letter:r.letter, desc:r.desc.replace(" (går igen)",""), gender:r.gender, scenes:[s.num], isGroup:!!r.isGroup};
+        seen[key] = {letter:r.letter, desc:r.desc.replace(" (går igen)",""), gender:r.gender, scenes:[s.num], isGroup:!!r.isGroup, callTime:s.time};
       } else {
         seen[key].scenes.push(s.num);
       }
@@ -456,12 +456,13 @@ function render(){
   }).join('');
 
   document.getElementById('rosterTable').innerHTML = `
-    <tr><th>Bogstav</th><th>Rolle</th><th>Køn</th><th>Scene(r)</th><th>Status</th></tr>
+    <tr><th>Bogstav</th><th>Rolle</th><th>Køn</th><th>Mødetid</th><th>Scene(r)</th><th>Status</th></tr>
     ${roster.map(r=>`
       <tr>
         <td><span class="role-letter ${r.isGroup?'group':''}" style="position:relative;top:2px;">${r.letter}</span></td>
         <td>${r.desc}</td>
         <td>${r.gender}</td>
+        <td class="util" style="color:var(--gold);">${r.callTime}</td>
         <td>${r.scenes.join(', ')}</td>
         <td><span class="role-status status-missing">Mangler navn</span></td>
       </tr>
