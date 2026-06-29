@@ -304,7 +304,7 @@
 
   <div class="section-title">Statist- og skuespilleroversigt</div>
   <p class="util" style="font-size:13px;opacity:.7;line-height:1.6;max-width:680px;">
-    6 navngivne roller (A–F) plus et helt rohold til Kappróðrarbátur-scenen i Scene 11 (7–9 personer). A, B, C og D går igen flere gange — se hvilke scener under "Scene(r)". <strong style="color:var(--gold);">Mødetid</strong> er tidspunktet for den enkeltes første scene — planlæg gerne 20-30 min før til hår/makeup/styling, så de står klar i kostume når kameraet ruller.
+    5 navngivne statistroller (A–E) plus et helt rohold til Kappróðrarbátur-scenen i Scene 11 (7–9 personer). A, B, C og D går igen flere gange — se hvilke scener under "Scene(r)". Olivur Koba fra crewet ses også selv i Scene 6. <strong style="color:var(--gold);">Mødetid</strong> er tidspunktet for den enkeltes første scene — planlæg gerne 20-30 min før til hår/makeup/styling, så de står klar i kostume når kameraet ruller.
   </p>
   <table class="roster" id="rosterTable"></table>
 
@@ -334,13 +334,17 @@ const scenes = [
    roles:[{letter:"C", desc:"Ses kun på fødderne, går forbi (går igen)", gender:"Ikke specificeret", reused:true}]},
 
   {num:"5", time:"13:00", name:"Trappe, 2. sal", where:"Trappe, 2. sal",
-   roles:[{letter:"D", desc:"Går op ad trappen, ses på ryggen", gender:"Ikke specificeret"}]},
+   roles:[
+     {letter:"D", desc:"Går op ad trappen, ses på ryggen", gender:"Ikke specificeret"},
+     {letter:"A", desc:"Bartender, ses også her (går igen)", gender:"Mand/kvinde", reused:true},
+     {letter:"B", desc:"Gæst, ses også her (går igen)", gender:"Ikke specificeret", reused:true}
+   ]},
 
   {num:"6", time:"13:30", name:"Atrium", where:"Atrium",
    roles:[
      {letter:"B", desc:"Går på etagerne (går igen)", gender:"Ikke specificeret", reused:true},
      {letter:"C", desc:"Går på etagerne (går igen)", gender:"Ikke specificeret", reused:true},
-     {letter:"D", desc:"Går på etagerne (går igen)", gender:"Ikke specificeret", reused:true}
+     {letter:"Olivur", desc:"Går på etagerne — crew ses i billedet", gender:"Mand", assignedName:"Olivur Koba"}
    ]},
 
   {num:"7", time:"14:00", name:"Atrium, 3. sal", where:"Atrium / 3. sal",
@@ -364,14 +368,10 @@ const scenes = [
    roles:[{letter:"Bådhold", desc:"Kappróðrarbátur — rohold til sportsscene", gender:"7–9 personer", isGroup:true}],
    flag:"Ny scene-type — kræver et helt rohold (7–9 personer pr. bátur). Tjek med roklubben hvor mange I faktisk kan stille med, så tallet kan låses fast."},
 
-  {num:"12", time:"16:30", name:"Værelse 111", where:"Værelse 111",
-   roles:[{letter:"F", desc:"Gæst på værelset", gender:"Ikke specificeret"}]},
+  {num:"12", time:"16:30", name:"Værelse 111", where:"Værelse 111", noActors:true},
 
   {num:"14", time:"17:00", name:"Udenfor", where:"Udenfor hotellet",
-   roles:[
-     {letter:"C", desc:"Går ind i hotellet (går igen)", gender:"Ikke specificeret", reused:true},
-     {letter:"F", desc:"Går ind i hotellet (går igen)", gender:"Ikke specificeret", reused:true}
-   ]},
+   noActors:true, propsNote:"Døren snurrer rundt — mekanisk/rekvisit-effekt, ingen skuespillere i denne scene."},
 
   {num:"—", time:"17:30–18:15", name:"Pause", where:"Crew pause", pause:true},
 
@@ -381,15 +381,15 @@ const scenes = [
 
 const crew = [
   {job:"Producer", name:"Michael Koba", tel:"+298 591011", email:"michael@kovboyfilm.com",
-   note:"Cast er vokset fra 3 til 6 navngivne roller (A–F) plus et helt rohold til Scene 11. Scene 14 (17:00, udenfor) er bekræftet — C og F går igen fra tidligere scener."},
+   note:"Rettet: F er taget ud (Scene 12 og 14 har nu ingen skuespillere). 5 statistroller (A–E) tilbage plus rohold til Scene 11. Olivur fra crewet ses selv i Scene 6."},
   {job:"Filmmaker", name:"Thomas Koba", tel:"+298 213457", email:"thomas@kovboyfilm.com",
    note:"Storyboardet matcher scenenumrene i planen — brug det som rettesnor for shotlisten gennem dagen."},
   {job:"Lys og foto", name:"Hans Petur Hansen", tel:"+298 296652", email:"",
    note:"Flere statister på etagerne fra Scene 4–9 — koordiner med Olivur om hvem der er hvor, da B, C og D går igen."},
   {job:"Runner", name:"Olivur Koba", tel:"+298 262924", email:"",
-   note:"Hold styr på A, B, C og D, som går igen i flere scener, og sørg for de 3 retter er klar til aftenens restaurantscener."},
+   note:"Hold styr på A, B, C og D, som går igen i flere scener, og sørg for de 3 retter er klar til aftenens restaurantscener. Du er selv med i billedet i Scene 6 (13:30, Atrium) — sæt dig selv på listen til den."},
   {job:"Statister og location ansvarlig", name:"Ann Krista í Dali", tel:"+298 287541", email:"annkrista@gistogvist.fo",
-   note:"6 roller (A–F) plus et rohold på 7–9 personer til Kappróðrarbátur-scenen i Scene 11. Ingen i sort tøj."},
+   note:"5 roller (A–E) plus et rohold på 7–9 personer til Kappróðrarbátur-scenen i Scene 11. F er taget ud af planen. Ingen i sort tøj."},
 ];
 
 function uniqueRoster(){
@@ -398,7 +398,7 @@ function uniqueRoster(){
     (s.roles||[]).forEach(r=>{
       const key = r.letter;
       if(!seen[key]){
-        seen[key] = {letter:r.letter, desc:r.desc.replace(" (går igen)",""), gender:r.gender, scenes:[s.num], isGroup:!!r.isGroup, callTime:s.time};
+        seen[key] = {letter:r.letter, desc:r.desc.replace(" (går igen)",""), gender:r.gender, scenes:[s.num], isGroup:!!r.isGroup, callTime:s.time, assignedName:r.assignedName||null};
       } else {
         seen[key].scenes.push(s.num);
       }
@@ -426,10 +426,12 @@ function render(){
   const total = roster.length;
   const actingScenes = scenes.filter(s=>!s.noActors && !s.pause).length;
 
+  const missing = roster.filter(r=>!r.assignedName).length;
+
   document.getElementById('summaryBar').innerHTML = `
     <div class="summary-cell"><div class="num">${scenes.length-1}</div><div class="lbl">Scener</div></div>
     <div class="summary-cell"><div class="num">${actingScenes}</div><div class="lbl">Scener m. skuespillere</div></div>
-    <div class="summary-cell alert"><div class="num">${total}</div><div class="lbl">Roller mangler navn (+rohold)</div></div>
+    <div class="summary-cell alert"><div class="num">${missing}</div><div class="lbl">Roller mangler navn (+rohold)</div></div>
     <div class="summary-cell"><div class="num">10:00–20:30</div><div class="lbl">Samlet dag</div></div>
   `;
 
@@ -454,7 +456,9 @@ function render(){
             <div class="role-pill">
               <span class="role-letter ${r.reused?'reused':''} ${r.isGroup?'group':''}">${r.letter}</span>
               <span>${r.desc} — ${r.gender}</span>
-              <span class="role-status status-missing">Mangler</span>
+              ${r.assignedName
+                ?`<span class="role-status status-ok">${r.assignedName}</span>`
+                :`<span class="role-status status-missing">Mangler</span>`}
             </div>
           `).join('')}
         </div>
@@ -486,7 +490,9 @@ function render(){
         <td>${r.gender}</td>
         <td class="util" style="color:var(--gold);">${r.callTime}</td>
         <td>${r.scenes.join(', ')}</td>
-        <td><span class="role-status status-missing">Mangler navn</span></td>
+        <td>${r.assignedName
+            ?`<span class="role-status status-ok">${r.assignedName}</span>`
+            :`<span class="role-status status-missing">Mangler navn</span>`}</td>
       </tr>
     `).join('')}
   `;
@@ -500,7 +506,7 @@ function render(){
     </div>
   `).join('');
 
-  document.getElementById('castOptions').innerHTML = roster.map(r=>
+  document.getElementById('castOptions').innerHTML = roster.filter(r=>!r.assignedName).map(r=>
     `<option value="ROLE:${r.letter}">${r.letter} — ${r.desc} (mødetid ${r.callTime})</option>`
   ).join('');
 }
