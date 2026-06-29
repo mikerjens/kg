@@ -10,7 +10,6 @@
     --navy-deep:#0A161F;
     --gold:#C8A24A;
     --cream:#F3EEE3;
-    --ink:#1B1B18;
     --red:#9A3324;
     --green:#3E5C3A;
     --line:rgba(243,238,227,0.14);
@@ -55,196 +54,128 @@
   .meta-row div{display:flex;flex-direction:column;gap:2px;}
   .meta-row span.label{color:var(--gold);font-size:10px;letter-spacing:.12em;text-transform:uppercase;}
 
-  .name-select{
-    margin-top:22px;
-    font-family:'Helvetica Neue',Arial,sans-serif;
-  }
-  .name-select label{
-    display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;
-  }
-  select{
-    background:var(--navy);
-    color:var(--cream);
-    border:1px solid var(--gold);
-    padding:10px 14px;
-    font-size:15px;
+  .storyboard-banner{
+    margin-top:20px;
+    padding:16px 18px;
+    background:var(--gold);
+    color:var(--navy-deep);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    flex-wrap:wrap;
     border-radius:2px;
     font-family:'Helvetica Neue',Arial,sans-serif;
-    min-width:240px;
+  }
+  .storyboard-banner .sb-text{font-size:14px;}
+  .storyboard-banner .sb-text strong{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:2px;}
+  .storyboard-banner a{
+    background:var(--navy-deep);
+    color:var(--gold);
+    padding:10px 18px;
+    text-decoration:none;
+    font-size:13px;
+    letter-spacing:.05em;
+    border-radius:2px;
+    white-space:nowrap;
+  }
+  .storyboard-banner a:hover{opacity:.85;}
+
+  .name-select{margin-top:22px;font-family:'Helvetica Neue',Arial,sans-serif;}
+  .name-select label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+  select{
+    background:var(--navy);color:var(--cream);border:1px solid var(--gold);
+    padding:10px 14px;font-size:15px;border-radius:2px;font-family:'Helvetica Neue',Arial,sans-serif;min-width:240px;
   }
 
   #youCard{
-    margin-top:16px;
-    padding:14px 16px;
-    background:rgba(200,162,74,0.1);
-    border-left:3px solid var(--gold);
-    font-family:'Helvetica Neue',Arial,sans-serif;
-    font-size:14px;
-    line-height:1.5;
-    display:none;
-    max-width:640px;
+    margin-top:16px;padding:14px 16px;background:rgba(200,162,74,0.1);
+    border-left:3px solid var(--gold);font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:14px;line-height:1.5;display:none;max-width:640px;
   }
 
   main{padding:28px 24px 80px;max-width:980px;margin:0 auto;}
 
   .summary-bar{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:1px;
-    background:var(--line);
-    border:1px solid var(--line);
-    margin-bottom:36px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);margin-bottom:36px;
     font-family:'Helvetica Neue',Arial,sans-serif;
   }
-  .summary-cell{
-    background:var(--navy-deep);
-    padding:18px 16px;
-    text-align:center;
-  }
+  .summary-cell{background:var(--navy-deep);padding:18px 16px;text-align:center;}
   .summary-cell .num{font-size:28px;color:var(--gold);font-family:'Iowan Old Style',Georgia,serif;}
   .summary-cell .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);opacity:.7;margin-top:4px;}
   .summary-cell.alert .num{color:var(--red);}
 
   .section-title{
-    font-size:13px;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    color:var(--gold);
-    font-family:'Helvetica Neue',Arial,sans-serif;
-    margin:44px 0 16px;
-    display:flex;
-    align-items:center;
-    gap:14px;
+    font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);
+    font-family:'Helvetica Neue',Arial,sans-serif;margin:44px 0 16px;
+    display:flex;align-items:center;gap:14px;
   }
-  .section-title::after{
-    content:'';
-    flex:1;
-    height:1px;
-    background:var(--line);
-  }
+  .section-title::after{content:'';flex:1;height:1px;background:var(--line);}
 
-  .scene{
-    border:1px solid var(--line);
-    margin-bottom:18px;
-    background:rgba(243,238,227,0.02);
-  }
+  .scene{border:1px solid var(--line);margin-bottom:14px;background:rgba(243,238,227,0.02);}
+  .scene.no-actors{opacity:.55;}
+  .scene.pause{border-style:dashed;opacity:.5;}
   .scene-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    padding:18px 20px;
-    border-bottom:1px solid var(--line);
-    flex-wrap:wrap;
-    gap:10px;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px;
   }
-  .scene-time{
+  .scene.no-actors .scene-head, .scene.pause .scene-head{border-bottom:none;}
+  .scene-left{display:flex;gap:16px;align-items:center;}
+  .scene-num{
     font-family:'Helvetica Neue',Arial,sans-serif;
-    color:var(--gold);
-    font-size:13px;
-    letter-spacing:.06em;
-    min-width:60px;
-  }
-  .scene-name{font-size:22px;}
-  .scene-where{
-    font-family:'Helvetica Neue',Arial,sans-serif;
-    font-size:12px;
-    color:var(--cream);
-    opacity:.65;
-  }
-  .scene-body{padding:18px 20px;}
-  .scene-desc{
-    font-style:italic;
-    opacity:.85;
-    margin:0 0 16px;
-    font-size:15px;
-    line-height:1.5;
-  }
-  .roles{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-  }
-  .role-pill{
-    font-family:'Helvetica Neue',Arial,sans-serif;
-    font-size:13px;
-    border:1px solid var(--line);
-    padding:7px 12px 7px 10px;
-    border-radius:3px;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    background:rgba(0,0,0,0.15);
-  }
-  .role-letter{
-    font-weight:700;
-    width:20px;height:20px;
-    border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:700;color:var(--navy-deep);
     background:var(--gold);
-    color:var(--navy-deep);
-    font-size:12px;
+    width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
     flex:none;
   }
+  .scene.no-actors .scene-num, .scene.pause .scene-num{background:transparent;border:1px solid var(--line);color:var(--cream);}
+  .scene-time{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--gold);font-size:13px;letter-spacing:.04em;min-width:90px;}
+  .scene-name{font-size:19px;}
+  .scene-where{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;color:var(--cream);opacity:.65;}
+  .scene-body{padding:0 20px 16px;}
+  .roles{display:flex;flex-wrap:wrap;gap:8px;}
+  .role-pill{
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;border:1px solid var(--line);
+    padding:7px 12px 7px 10px;border-radius:3px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,0.15);
+  }
+  .role-letter{
+    font-weight:700;width:20px;height:20px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;background:var(--gold);color:var(--navy-deep);font-size:12px;flex:none;
+  }
   .role-letter.reused{background:transparent;border:1px solid var(--gold);color:var(--gold);}
-  .role-status{
-    font-size:11px;
-    letter-spacing:.05em;
-    text-transform:uppercase;
-    padding:2px 7px;
-    border-radius:2px;
-  }
+  .role-status{font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:2px;}
   .status-missing{background:rgba(154,51,36,0.25);color:#E8A99A;}
-  .status-ok{background:rgba(62,92,58,0.3);color:#A9C8A4;}
-
-  .reused-note{
+  .no-actors-tag{
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;font-style:italic;opacity:.7;padding:0 0 16px 0;
+  }
+  .pause-tag{
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;letter-spacing:.04em;padding:0 0 16px 0;
+  }
+  .props-note{
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;opacity:.85;line-height:1.6;padding-top:4px;
+  }
+  .flag{
     font-family:'Helvetica Neue',Arial,sans-serif;
-    font-size:12px;
-    color:var(--gold);
-    margin-top:12px;
-    opacity:.8;
+    font-size:11.5px;color:var(--red);
+    margin-top:8px;
+    opacity:.85;
   }
 
-  .comments{
-    margin-top:30px;
-    padding:18px 20px;
-    border:1px dashed var(--line);
-    font-size:14px;
-    line-height:1.6;
-  }
+  .comments{margin-top:30px;padding:18px 20px;border:1px dashed var(--line);font-size:14px;line-height:1.6;}
   .comments ul{margin:8px 0 0;padding-left:20px;}
 
-  table.roster{
-    width:100%;
-    border-collapse:collapse;
-    font-family:'Helvetica Neue',Arial,sans-serif;
-    font-size:13px;
-  }
+  table.roster{width:100%;border-collapse:collapse;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;}
   table.roster th{
-    text-align:left;
-    color:var(--gold);
-    font-size:11px;
-    letter-spacing:.07em;
-    text-transform:uppercase;
-    padding:8px 10px;
-    border-bottom:1px solid var(--line);
+    text-align:left;color:var(--gold);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+    padding:8px 10px;border-bottom:1px solid var(--line);
   }
-  table.roster td{
-    padding:9px 10px;
-    border-bottom:1px solid var(--line);
-    vertical-align:top;
-  }
+  table.roster td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
   table.roster tr:last-child td{border-bottom:none;}
 
-  .contacts{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:14px;
-  }
-  .contact-card{
-    border:1px solid var(--line);
-    padding:16px;
-    font-family:'Helvetica Neue',Arial,sans-serif;
-  }
+  .contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+  .contact-card{border:1px solid var(--line);padding:16px;font-family:'Helvetica Neue',Arial,sans-serif;}
   .contact-card.highlight{border-color:var(--gold);background:rgba(200,162,74,0.07);}
   .contact-card .job{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
   .contact-card .name{font-size:17px;font-family:'Iowan Old Style',Georgia,serif;margin-bottom:8px;}
@@ -252,19 +183,13 @@
   .contact-card a:hover{color:var(--gold);}
 
   footer{
-    text-align:center;
-    padding:30px;
-    font-family:'Helvetica Neue',Arial,sans-serif;
-    font-size:11px;
-    letter-spacing:.1em;
-    text-transform:uppercase;
-    color:var(--cream);
-    opacity:.4;
+    text-align:center;padding:30px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--cream);opacity:.4;
   }
 
   @media(max-width:600px){
     .summary-bar{grid-template-columns:repeat(2,1fr);}
-    .scene-name{font-size:19px;}
+    .scene-name{font-size:17px;}
   }
 </style>
 </head>
@@ -275,9 +200,17 @@
   <h1>Hotel KG</h1>
   <div class="meta-row">
     <div><span class="label">Dato</span>Tirsdag 30. juni</div>
-    <div><span class="label">Tid</span>10:00 – 18:00</div>
+    <div><span class="label">Tid</span>10:00 – 20:30</div>
     <div><span class="label">Sted</span>Hotel KG, Klaksvík</div>
     <div><span class="label">Crew</span>Thomas Koba · Hans Petur Hansen · Michael Koba · Olivur Koba</div>
+  </div>
+
+  <div class="storyboard-banner">
+    <div class="sb-text">
+      <strong>Storyboard</strong>
+      Scenenumrene herunder matcher storyboardet 1:1 — tjek altid scenenummeret før optagelse.
+    </div>
+    <a href="https://drive.google.com/file/d/1s1Y1zKIbTwlNJ3T19TnVM-oii_jL-emY/view?usp=sharing" target="_blank" rel="noopener">Åbn storyboard ↗</a>
   </div>
 
   <div class="name-select">
@@ -313,7 +246,7 @@
 
   <div class="section-title">Statist- og skuespilleroversigt</div>
   <p class="util" style="font-size:13px;opacity:.7;line-height:1.6;max-width:680px;">
-    17 unikke roller på tværs af dagen (bogstav D, L, M og N går igen i flere scener — de skal ikke castes dobbelt). Status nedenfor opdateres så snart Ann Krista har navne på plads.
+    Kun 3 roller i denne version af planen — markant ned fra tidligere udkast. A (bartender) går igen i Scene 2.
   </p>
   <table class="roster" id="rosterTable"></table>
 
@@ -326,92 +259,57 @@
 
 <script>
 const scenes = [
-  {
-    time:"11:00", name:"Scene 1 — Atrium", where:"Atrium / reception",
-    desc:"Reception, indtjekning og barområde. 8 personer i billedet.",
-    roles:[
-      {letter:"A", desc:"Receptionist", gender:"Kvinde"},
-      {letter:"B", desc:"Checker ind (par)", gender:"Kvinde/mand"},
-      {letter:"C", desc:"Checker ind (par)", gender:"Kvinde/mand"},
-      {letter:"D", desc:"Bartender", gender:"Mand"},
-      {letter:"E", desc:"Gæst i baren", gender:"Kvinde"},
-      {letter:"F", desc:"Gæst på gulvet", gender:"Ikke specificeret"},
-      {letter:"G", desc:"Gæst på gulvet", gender:"Ikke specificeret"},
-      {letter:"H", desc:"Gæst på gulvet", gender:"Ikke specificeret"},
-      {letter:"I", desc:"Gæst på gulvet", gender:"Ikke specificeret"},
-    ]
-  },
-  {
-    time:"12:00", name:"Scene 2 — Baren", where:"Bar",
-    desc:"To smukke personer ved baren, flot sminket gæst, bartender går igen.",
-    roles:[
-      {letter:"J", desc:"Smuk gæst", gender:"Kvinde/mand"},
-      {letter:"K", desc:"Smuk gæst", gender:"Kvinde/mand"},
-      {letter:"D", desc:"Bartender (går igen)", gender:"Mand", reused:true},
-    ]
-  },
-  {
-    time:"13:00", name:"Scene 3 — Ned gennem trapperne", where:"Trappeopgang",
-    desc:"3 nye ekstra statister, som ikke har medvirket i andre scener.",
-    roles:[
-      {letter:"L", desc:"Statist på trapperne", gender:"Mand"},
-      {letter:"M", desc:"Statist på trapperne", gender:"Mand"},
-      {letter:"N", desc:"Statist på trapperne", gender:"Kvinde"},
-    ]
-  },
-  {
-    time:"14:00", name:"Scene 4 — Udendørs", where:"Udenfor hotellet",
-    desc:"Nogle af de tidligere statister bruges igen udenfor — resten får fri.",
-    roles:[
-      {letter:"L", desc:"Statist udenfor (går igen)", gender:"Mand", reused:true},
-      {letter:"M", desc:"Statist udenfor (går igen)", gender:"Mand", reused:true},
-      {letter:"N", desc:"Statist udenfor (går igen)", gender:"Kvinde", reused:true},
-    ]
-  },
-  {
-    time:"15:00", name:"Scene 5 — Gangen på 1. sal", where:"1. sal, gang",
-    desc:"Kvinde kigger ud gennem vinduet mod skibene. Skal ikke have medvirket tidligere.",
-    roles:[
-      {letter:"O", desc:"Kigger ud af vinduet (ny)", gender:"Kvinde"},
-    ]
-  },
-  {
-    time:"—", name:"Scene 6 — Kamar 111", where:"Værelse 111",
-    desc:"Mand på værelset går ud på gangen. Skal bruge en lille kuffert eller dokumentmappe.",
-    roles:[
-      {letter:"P", desc:"Mand på værelset (medbringer kuffert/dokumentmappe)", gender:"Mand"},
-    ]
-  },
-  {
-    time:"—", name:"Scene 7 — Lounge/bar", where:"Bar (lounge)",
-    desc:"Smuk kvinde sidder i loungen ved baren. Skal være en pæn person.",
-    roles:[
-      {letter:"Q", desc:"Smuk kvinde i loungen", gender:"Kvinde"},
-    ]
-  },
+  {num:"1", time:"11:00", name:'"Bartender & cocktail"', where:"Bar",
+   roles:[{letter:"A", desc:"Bartender", gender:"Mand/kvinde"}]},
+
+  {num:"2", time:"11:30", name:'"Bar & chairs"', where:"Bar",
+   roles:[
+     {letter:"A", desc:"Bartender (går igen)", gender:"Mand/kvinde", reused:true},
+     {letter:"B", desc:"Person", gender:"Ikke specificeret"}
+   ]},
+
+  {num:"3", time:"12:00", name:"Atrium", where:"Atrium", noActors:true},
+  {num:"4", time:"12:30", name:"3. sal", where:"3. sal", noActors:true},
+  {num:"5", time:"13:00", name:"Trappe, 2. sal", where:"Trappe, 2. sal", noActors:true},
+  {num:"6", time:"13:30", name:"Atrium", where:"Atrium", noActors:true},
+  {num:"7", time:"14:00", name:"Atrium, 3. sal", where:"Atrium / 3. sal", noActors:true},
+  {num:"8", time:"14:30", name:"Atrium, 3. sal", where:"Atrium / 3. sal", noActors:true},
+  {num:"9", time:"15:00", name:"Atrium, 3. sal", where:"Atrium / 3. sal", noActors:true},
+  {num:"10", time:"15:30", name:"Trappe, 2. sal", where:"Trappe, 2. sal", noActors:true},
+  {num:"11", time:"16:00", name:"Gang, 2. sal", where:"Gang, 2. sal", noActors:true},
+
+  {num:"12", time:"16:30", name:"Værelse 111", where:"Værelse 111",
+   roles:[{letter:"C", desc:"Gæst på værelset", gender:"Ikke specificeret"}],
+   flag:"Gæsten har ikke et bogstav i kildedokumentet — sat til C her, ret hvis I bruger et andet."},
+
+  {num:"—", time:"17:15–17:45", name:"Pause", where:"Crew pause", pause:true},
+
+  {num:"13A–13C", time:"17:45–20:30", name:"Restaurant", where:"Restaurant",
+   noActors:true, propsNote:"3 retter skal være klar til optagelse — ingen statister/skuespillere i disse scener, kun mad/styling."},
 ];
 
 const crew = [
   {job:"Producer", name:"Michael Koba", tel:"+298 591011", email:"michael@kovboyfilm.com",
-   note:"Du har det samlede overblik i dag. 17 statistroller venter stadig på navne — Ann Krista har casting-ansvaret, men du bør følge op inden tirsdag."},
+   note:"Planen er skåret kraftigt ned — kun 3 roller (A, B, C) tilbage at caste. Scenenumrene matcher nu storyboardet uden huller."},
   {job:"Filmmaker", name:"Thomas Koba", tel:"+298 213457", email:"thomas@kovboyfilm.com",
-   note:"Du styrer scenerne i rækkefølge fra kl. 11:00. Tjek at receptionen og baren er dresset, før Scene 1 og 2 startes."},
+   note:"Storyboardet matcher scenenumrene i planen — brug det som rettesnor for shotlisten gennem dagen."},
   {job:"Lys og foto", name:"Hans Petur Hansen", tel:"+298 296652", email:"",
-   note:"Du er på alle 7 scener i dag — fra atriet kl. 11 til loungen sidst på dagen."},
+   note:"Lang dag uden skuespillere fra Scene 3–11 — god tid til lys-opsætning på 3. sal og trapperne."},
   {job:"Runner", name:"Olivur Koba", tel:"+298 262924", email:"",
-   note:"Hold styr på statisterne mellem scenerne — især L, M og N skal genbruges i Scene 4."},
+   note:"Hold styr på bartenderen (A) til Scene 1+2, og sørg for de 3 retter er klar til aftenens restaurantscener."},
   {job:"Statister og location ansvarlig", name:"Ann Krista í Dali", tel:"+298 287541", email:"annkrista@gistogvist.fo",
-   note:"17 roller mangler stadig navn. Ingen i sort tøj. Receptionen og baren skal dresses inden kl. 11:00."},
+   note:"Kun 3 roller at finde nu: bartender (A), person (B) og gæst på værelse 111 (C). Ingen i sort tøj."},
 ];
 
 function uniqueRoster(){
   const seen = {};
   scenes.forEach(s=>{
-    s.roles.forEach(r=>{
-      if(!seen[r.letter]){
-        seen[r.letter] = {letter:r.letter, desc:r.desc.replace(" (går igen)","").replace(" (ny)",""), gender:r.gender, scenes:[s.name.split(" — ")[0]]};
+    (s.roles||[]).forEach(r=>{
+      const key = r.letter;
+      if(!seen[key]){
+        seen[key] = {letter:r.letter, desc:r.desc.replace(" (går igen)",""), gender:r.gender, scenes:[s.num]};
       } else {
-        seen[r.letter].scenes.push(s.name.split(" — ")[0]);
+        seen[key].scenes.push(s.num);
       }
     });
   });
@@ -421,27 +319,31 @@ function uniqueRoster(){
 function render(){
   const roster = uniqueRoster();
   const total = roster.length;
-  const missing = total; // none assigned yet
-  const assigned = total - missing;
+  const actingScenes = scenes.filter(s=>!s.noActors && !s.pause).length;
 
   document.getElementById('summaryBar').innerHTML = `
-    <div class="summary-cell"><div class="num">7</div><div class="lbl">Scener</div></div>
-    <div class="summary-cell"><div class="num">${total}</div><div class="lbl">Statistroller</div></div>
-    <div class="summary-cell ${missing>0?'alert':''}"><div class="num">${missing}</div><div class="lbl">Mangler navn</div></div>
-    <div class="summary-cell"><div class="num">${assigned}</div><div class="lbl">På plads</div></div>
+    <div class="summary-cell"><div class="num">${scenes.length-1}</div><div class="lbl">Scener</div></div>
+    <div class="summary-cell"><div class="num">${actingScenes}</div><div class="lbl">Scener m. skuespillere</div></div>
+    <div class="summary-cell alert"><div class="num">${total}</div><div class="lbl">Roller mangler navn</div></div>
+    <div class="summary-cell"><div class="num">10:00–21:00</div><div class="lbl">Samlet dag</div></div>
   `;
 
-  document.getElementById('scheduleWrap').innerHTML = scenes.map(s=>`
-    <div class="scene">
-      <div class="scene-head">
-        <div style="display:flex;gap:18px;align-items:baseline;">
-          <span class="scene-time util">${s.time}</span>
-          <span class="scene-name">${s.name}</span>
-        </div>
-        <span class="scene-where util">${s.where}</span>
-      </div>
-      <div class="scene-body">
-        <p class="scene-desc">${s.desc}</p>
+  document.getElementById('scheduleWrap').innerHTML = scenes.map(s=>{
+    let cls = "scene";
+    if(s.noActors) cls += " no-actors";
+    if(s.pause) cls += " pause";
+
+    let body = "";
+    if(s.pause){
+      body = `<div class="scene-body"><div class="pause-tag util">Ingen optagelse — pause for hele crewet.</div></div>`;
+    } else if(s.noActors){
+      body = `<div class="scene-body">
+        <div class="no-actors-tag util">Ingen skuespillere/statister i denne scene.</div>
+        ${s.propsNote?`<div class="props-note">${s.propsNote}</div>`:""}
+        ${s.flag?`<div class="flag">⚠ ${s.flag}</div>`:""}
+      </div>`;
+    } else {
+      body = `<div class="scene-body">
         <div class="roles">
           ${s.roles.map(r=>`
             <div class="role-pill">
@@ -451,12 +353,27 @@ function render(){
             </div>
           `).join('')}
         </div>
+        ${s.flag?`<div class="flag">⚠ ${s.flag}</div>`:""}
+      </div>`;
+    }
+
+    return `
+      <div class="${cls}">
+        <div class="scene-head">
+          <div class="scene-left">
+            <span class="scene-num">${s.num}</span>
+            <span class="scene-time util">${s.time}</span>
+            <span class="scene-name">${s.name}${s.partNote?` <span class="util" style="font-size:12px;opacity:.6;">(${s.partNote})</span>`:""}</span>
+          </div>
+          <span class="scene-where util">${s.where}</span>
+        </div>
+        ${body}
       </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
   document.getElementById('rosterTable').innerHTML = `
-    <tr><th>Bogstav</th><th>Rolle</th><th>Køn</th><th>Scener</th><th>Status</th></tr>
+    <tr><th>Bogstav</th><th>Rolle</th><th>Køn</th><th>Scene(r)</th><th>Status</th></tr>
     ${roster.map(r=>`
       <tr>
         <td><span class="role-letter" style="position:relative;top:2px;">${r.letter}</span></td>
