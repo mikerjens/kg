@@ -401,35 +401,35 @@ const scenes = [
      {letter:"C", desc:"Person", gender:"Ikke specificeret"}
    ]},
 
-  {num:"3", time:"11:30", name:"Atrium", where:"Atrium", noActors:true, status:"inprocess"},
+  {num:"3", time:"12:00", name:"Atrium", where:"Atrium", noActors:true, status:"completed"},
 
-  {num:"4", time:"12:00", name:"3. sal", where:"3. sal",
+  {num:"4", time:"13:15", name:"3. sal", where:"3. sal", status:"completed",
    roles:[{letter:"C", desc:"Ses kun på fødderne, går forbi (går igen)", gender:"Ikke specificeret", reused:true}]},
 
-  {num:"5", time:"12:30", name:"Trappe, 2. sal", where:"Trappe, 2. sal",
+  {num:"5", time:"14:00", name:"Trappe, 2. sal", where:"Trappe, 2. sal", status:"inprocess",
    roles:[
      {letter:"D", desc:"Går op ad trappen, ses på ryggen", gender:"Ikke specificeret"},
      {letter:"A", desc:"Bartender, ses også her (går igen)", gender:"Mand/kvinde", reused:true},
      {letter:"B", desc:"Gæst, ses også her (går igen)", gender:"Ikke specificeret", reused:true}
    ]},
 
-  {num:"6", time:"13:30", name:"Atrium", where:"Atrium",
+  {num:"6", time:"15:30", name:"Atrium", where:"Atrium", status:"completed",
    roles:[
      {letter:"B", desc:"Går på etagerne (går igen)", gender:"Ikke specificeret", reused:true},
      {letter:"C", desc:"Går på etagerne (går igen)", gender:"Ikke specificeret", reused:true},
      {letter:"Olivur", desc:"Går på etagerne — crew ses i billedet", gender:"Mand", assignedName:"Olivur Koba"}
    ]},
 
-  {num:"7", time:"14:00", name:"Atrium, 3. sal", where:"Atrium / 3. sal",
+  {num:"7", time:"14:00", name:"Atrium, 3. sal", where:"Atrium / 3. sal", status:"completed",
    roles:[{letter:"E", desc:"Går på gangen", gender:"Ikke specificeret"}]},
 
-  {num:"8", time:"14:30", name:"Atrium, 3. sal", where:"Atrium / 3. sal",
+  {num:"8", time:"14:30", name:"Atrium, 3. sal", where:"Atrium / 3. sal", status:"completed",
    roles:[
      {letter:"B", desc:"Går igen", gender:"Ikke specificeret", reused:true},
      {letter:"E", desc:"Går igen", gender:"Ikke specificeret", reused:true}
    ]},
 
-  {num:"9", time:"15:00", name:"Atrium, 3. sal", where:"Atrium / 3. sal",
+  {num:"9", time:"15:00", name:"Atrium, 3. sal", where:"Atrium / 3. sal", status:"inprocess",
    roles:[
      {letter:"A", desc:"Bartender (går igen)", gender:"Mand/kvinde", reused:true},
      {letter:"C", desc:"Går igen", gender:"Ikke specificeret", reused:true}
@@ -508,14 +508,18 @@ function render(){
     <div class="summary-cell"><div class="num">10:00–20:30</div><div class="lbl">Samlet dag</div></div>
   `;
 
-  const liveScene = scenes.find(s=>s.status==='inprocess');
-  document.getElementById('nowBanner').innerHTML = liveScene ? `
-    <div class="now-banner">
-      <span class="pulse-dot-lg"></span>
-      <div class="now-text">
-        <strong>Kører nu</strong>
-        <span>Scene ${liveScene.num} — ${liveScene.name} (${liveScene.time})</span>
-      </div>
+  const liveScenes = scenes.filter(s=>s.status==='inprocess');
+  document.getElementById('nowBanner').innerHTML = liveScenes.length ? `
+    <div class="now-banner" style="flex-direction:column;align-items:flex-start;gap:10px;">
+      ${liveScenes.map(liveScene=>`
+        <div style="display:flex;align-items:center;gap:14px;">
+          <span class="pulse-dot-lg"></span>
+          <div class="now-text">
+            <strong>Kører nu</strong>
+            <span>Scene ${liveScene.num} — ${liveScene.name} (${liveScene.time})</span>
+          </div>
+        </div>
+      `).join('')}
     </div>
   ` : '';
 
