@@ -252,7 +252,7 @@
   <h1 onclick="goHome()" style="cursor:pointer;" title="Tilbage til toppen">Hotel KG</h1>
   <div class="meta-row">
     <div><span class="label">Dato</span>Tirsdag 30. juni</div>
-    <div><span class="label">Tid</span>10:00 – 20:30 <span style="opacity:.6;">(første scene 11:00)</span></div>
+    <div><span class="label">Tid</span>10:00 – 20:30 <span style="opacity:.6;">(første scene 10:30)</span></div>
     <div><span class="label">Sted</span>Hotel KG, Klaksvík</div>
     <div><span class="label">Crew</span>Thomas Koba · Hans Petur Hansen · Michael Koba · Olivur Koba</div>
   </div>
@@ -318,19 +318,19 @@
 
 <script>
 const scenes = [
-  {num:"1", time:"11:00", name:'"Bartender & cocktail"', where:"Bar",
+  {num:"1", time:"10:30", name:'"Bartender & cocktail"', where:"Bar",
    roles:[{letter:"A", desc:"Bartender", gender:"Mand/kvinde"}]},
 
-  {num:"2", time:"11:30", name:'"Bar & chairs"', where:"Bar",
+  {num:"2", time:"11:00", name:'"Bar & chairs"', where:"Bar",
    roles:[
      {letter:"A", desc:"Bartender (går igen)", gender:"Mand/kvinde", reused:true},
      {letter:"B", desc:"Person", gender:"Ikke specificeret"},
      {letter:"C", desc:"Person", gender:"Ikke specificeret"}
    ]},
 
-  {num:"3", time:"12:00", name:"Atrium", where:"Atrium", noActors:true},
+  {num:"3", time:"11:30", name:"Atrium", where:"Atrium", noActors:true},
 
-  {num:"4", time:"12:30", name:"3. sal", where:"3. sal",
+  {num:"4", time:"12:00", name:"3. sal", where:"3. sal",
    roles:[{letter:"C", desc:"Ses kun på fødderne, går forbi (går igen)", gender:"Ikke specificeret", reused:true}]},
 
   {num:"5", time:"13:00", name:"Trappe, 2. sal", where:"Trappe, 2. sal",
