@@ -163,6 +163,78 @@
   .scene{border:1px solid var(--line);margin-bottom:14px;background:rgba(237,224,199,0.025);}
   .scene.no-actors{opacity:.55;}
   .scene.pause{border-style:dashed;opacity:.5;}
+  .scene.is-completed{opacity:.5;}
+  .scene.is-completed .scene-num{background:var(--green);color:var(--cream);}
+  .scene.is-inprocess{
+    border-color:var(--gold);
+    box-shadow:0 0 0 1px rgba(198,138,66,0.25), 0 8px 24px rgba(198,138,66,0.08);
+    background:rgba(198,138,66,0.045);
+  }
+
+  .status-badge{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:11px;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    padding:5px 11px 5px 9px;
+    border-radius:20px;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    white-space:nowrap;
+  }
+  .status-badge.completed{
+    background:rgba(62,92,58,0.28);
+    color:#A9C8A4;
+    border:1px solid rgba(169,200,164,0.25);
+  }
+  .status-badge.live{
+    background:rgba(198,138,66,0.22);
+    color:#F0C892;
+    border:1px solid rgba(240,200,146,0.35);
+  }
+  .pulse-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:#F0C892;
+    flex:none;
+    position:relative;
+  }
+  .status-badge.live .pulse-dot::before{
+    content:'';
+    position:absolute;
+    inset:-5px;
+    border-radius:50%;
+    background:#F0C892;
+    opacity:.55;
+    animation:pulseRing 1.6s ease-out infinite;
+  }
+  .status-badge.completed .pulse-dot{background:#A9C8A4;animation:none;}
+  @keyframes pulseRing{
+    0%{ transform:scale(0.6); opacity:.55; }
+    70%{ transform:scale(2.1); opacity:0; }
+    100%{ transform:scale(2.1); opacity:0; }
+  }
+
+  .now-banner{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 18px;
+    margin-bottom:30px;
+    border:1px solid rgba(198,138,66,0.35);
+    background:rgba(198,138,66,0.06);
+    border-radius:3px;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+  }
+  .now-banner .pulse-dot-lg{
+    width:12px;height:12px;border-radius:50%;background:#F0C892;flex:none;position:relative;
+  }
+  .now-banner .pulse-dot-lg::before{
+    content:'';position:absolute;inset:-7px;border-radius:50%;background:#F0C892;opacity:.5;
+    animation:pulseRing 1.6s ease-out infinite;
+  }
+  .now-banner .now-text strong{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:2px;}
+  .now-banner .now-text span{font-size:15px;font-family:'Iowan Old Style',Georgia,serif;color:var(--cream);}
   .scene-head{
     display:flex;justify-content:space-between;align-items:center;
     padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px;
@@ -291,6 +363,7 @@
   <div class="summary-bar" id="summaryBar"></div>
 
   <div class="section-title">Programmet</div>
+  <div id="nowBanner"></div>
   <div id="scheduleWrap"></div>
 
   <div class="comments">
@@ -318,22 +391,22 @@
 
 <script>
 const scenes = [
-  {num:"1", time:"10:30", name:'"Bartender & cocktail"', where:"Bar",
+  {num:"1", time:"10:30", name:'"Bartender & cocktail"', where:"Bar", status:"completed",
    roles:[{letter:"A", desc:"Bartender", gender:"Mand/kvinde"}]},
 
-  {num:"2", time:"11:00", name:'"Bar & chairs"', where:"Bar",
+  {num:"2", time:"11:00", name:'"Bar & chairs"', where:"Bar", status:"completed",
    roles:[
      {letter:"A", desc:"Bartender (går igen)", gender:"Mand/kvinde", reused:true},
      {letter:"B", desc:"Person", gender:"Ikke specificeret"},
      {letter:"C", desc:"Person", gender:"Ikke specificeret"}
    ]},
 
-  {num:"3", time:"11:30", name:"Atrium", where:"Atrium", noActors:true},
+  {num:"3", time:"11:30", name:"Atrium", where:"Atrium", noActors:true, status:"inprocess"},
 
   {num:"4", time:"12:00", name:"3. sal", where:"3. sal",
    roles:[{letter:"C", desc:"Ses kun på fødderne, går forbi (går igen)", gender:"Ikke specificeret", reused:true}]},
 
-  {num:"5", time:"13:00", name:"Trappe, 2. sal", where:"Trappe, 2. sal",
+  {num:"5", time:"12:30", name:"Trappe, 2. sal", where:"Trappe, 2. sal",
    roles:[
      {letter:"D", desc:"Går op ad trappen, ses på ryggen", gender:"Ikke specificeret"},
      {letter:"A", desc:"Bartender, ses også her (går igen)", gender:"Mand/kvinde", reused:true},
@@ -435,10 +508,27 @@ function render(){
     <div class="summary-cell"><div class="num">10:00–20:30</div><div class="lbl">Samlet dag</div></div>
   `;
 
+  const liveScene = scenes.find(s=>s.status==='inprocess');
+  document.getElementById('nowBanner').innerHTML = liveScene ? `
+    <div class="now-banner">
+      <span class="pulse-dot-lg"></span>
+      <div class="now-text">
+        <strong>Kører nu</strong>
+        <span>Scene ${liveScene.num} — ${liveScene.name} (${liveScene.time})</span>
+      </div>
+    </div>
+  ` : '';
+
   document.getElementById('scheduleWrap').innerHTML = scenes.map(s=>{
     let cls = "scene";
     if(s.noActors) cls += " no-actors";
     if(s.pause) cls += " pause";
+    if(s.status==='completed') cls += " is-completed";
+    if(s.status==='inprocess') cls += " is-inprocess";
+
+    let statusBadge = "";
+    if(s.status==='completed') statusBadge = `<span class="status-badge completed"><span class="pulse-dot"></span>Færdig</span>`;
+    if(s.status==='inprocess') statusBadge = `<span class="status-badge live"><span class="pulse-dot"></span>Kører nu</span>`;
 
     let body = "";
     if(s.pause){
@@ -473,6 +563,7 @@ function render(){
             <span class="scene-num">${s.num}</span>
             <span class="scene-time util">${s.time}</span>
             <span class="scene-name">${s.name}${s.partNote?` <span class="util" style="font-size:12px;opacity:.6;">(${s.partNote})</span>`:""}</span>
+            ${statusBadge}
           </div>
           <span class="scene-where util">${s.where}</span>
         </div>
