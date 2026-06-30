@@ -160,10 +160,44 @@
     background-image:repeating-linear-gradient(90deg, var(--line) 0 5px, transparent 5px 11px);
   }
 
+  .group-header{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:30px 0 14px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .group-header:first-child{margin-top:0;}
+  .group-header .count{
+    background:rgba(198,138,66,0.18);
+    color:var(--gold);
+    border-radius:10px;
+    padding:1px 9px;
+    font-size:11px;
+  }
+  .group-header.live-group{color:#F0C892;}
+  .group-header.todo-group{color:var(--cream);}
+  .group-header.done-group{color:#A9C8A4;opacity:.75;}
+
   .scene{border:1px solid var(--line);margin-bottom:14px;background:rgba(237,224,199,0.025);}
-  .scene.no-actors{opacity:.55;}
-  .scene.pause{border-style:dashed;opacity:.5;}
-  .scene.is-completed{opacity:.5;}
+  .scene.no-actors{background:rgba(237,224,199,0.012);}
+  .scene.no-actors .scene-name, .scene.no-actors .scene-time{opacity:.75;}
+  .scene.pause{border-style:dashed;opacity:.7;}
+  .scene.is-completed{opacity:.68;}
+  .scene.is-completed:hover{opacity:1;}
+  .scene.is-todo{
+    border-color:rgba(237,224,199,0.28);
+    background:rgba(237,224,199,0.045);
+  }
+  .scene.is-todo .scene-name{color:var(--cream);}
+  .scene.is-todo .no-actors-tag{opacity:.85;color:var(--cream);}
+  .scene.is-todo.no-actors{background:rgba(237,224,199,0.045);}
   .scene.is-completed .scene-num{background:var(--green);color:var(--cream);}
   .scene.is-inprocess{
     border-color:var(--gold);
@@ -270,7 +304,14 @@
   .role-status{font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:2px;}
   .status-missing{background:rgba(154,51,36,0.25);color:#E8A99A;}
   .no-actors-tag{
-    font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;font-style:italic;opacity:.7;padding:0 0 16px 0;
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;letter-spacing:.03em;
+    color:var(--cream);opacity:.6;padding:0 0 16px 0;
+    display:flex;align-items:center;gap:8px;
+  }
+  .no-actors-tag::before{
+    content:'—';
+    color:var(--gold);
+    opacity:.8;
   }
   .pause-tag{
     font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;letter-spacing:.04em;padding:0 0 16px 0;
@@ -406,7 +447,7 @@ const scenes = [
   {num:"4", time:"13:15", name:"3. sal", where:"3. sal", status:"completed",
    roles:[{letter:"C", desc:"Ses kun på fødderne, går forbi (går igen)", gender:"Ikke specificeret", reused:true}]},
 
-  {num:"5", time:"14:00", name:"Trappe, 2. sal", where:"Trappe, 2. sal", status:"inprocess",
+  {num:"5", time:"14:00", name:"Trappe, 2. sal", where:"Trappe, 2. sal", status:"completed",
    roles:[
      {letter:"D", desc:"Går op ad trappen, ses på ryggen", gender:"Ikke specificeret"},
      {letter:"A", desc:"Bartender, ses også her (går igen)", gender:"Mand/kvinde", reused:true},
@@ -429,7 +470,7 @@ const scenes = [
      {letter:"E", desc:"Går igen", gender:"Ikke specificeret", reused:true}
    ]},
 
-  {num:"9", time:"15:00", name:"Atrium, 3. sal", where:"Atrium / 3. sal", status:"inprocess",
+  {num:"9", time:"15:00", name:"Atrium, 3. sal", where:"Atrium / 3. sal", status:"completed",
    roles:[
      {letter:"A", desc:"Bartender (går igen)", gender:"Mand/kvinde", reused:true},
      {letter:"C", desc:"Går igen", gender:"Ikke specificeret", reused:true}
@@ -437,11 +478,11 @@ const scenes = [
 
   {num:"10", time:"15:30", name:"Trappe, 2. sal", where:"Trappe, 2. sal", noActors:true},
 
-  {num:"11", time:"16:00", name:"Kappróðrarbátur udenfor", where:"Udenfor / kaj",
+  {num:"11", time:"16:00", name:"Kappróðrarbátur udenfor", where:"Udenfor / kaj", status:"inprocess",
    roles:[{letter:"Bådhold", desc:"Kappróðrarbátur — rohold til sportsscene", gender:"7–9 personer", isGroup:true}],
    flag:"Ny scene-type — kræver et helt rohold (7–9 personer pr. bátur). Tjek med roklubben hvor mange I faktisk kan stille med, så tallet kan låses fast."},
 
-  {num:"12", time:"16:30", name:"Værelse 111", where:"Værelse 111", noActors:true},
+  {num:"12", time:"16:30", name:"Værelse 111", where:"Værelse 111", noActors:true, status:"completed"},
 
   {num:"14", time:"17:00", name:"Udenfor", where:"Udenfor hotellet",
    noActors:true, propsNote:"Døren snurrer rundt — mekanisk/rekvisit-effekt, ingen skuespillere i denne scene."},
@@ -523,12 +564,13 @@ function render(){
     </div>
   ` : '';
 
-  document.getElementById('scheduleWrap').innerHTML = scenes.map(s=>{
+  function renderScene(s){
     let cls = "scene";
     if(s.noActors) cls += " no-actors";
     if(s.pause) cls += " pause";
     if(s.status==='completed') cls += " is-completed";
     if(s.status==='inprocess') cls += " is-inprocess";
+    if(s.status!=='completed' && s.status!=='inprocess') cls += " is-todo";
 
     let statusBadge = "";
     if(s.status==='completed') statusBadge = `<span class="status-badge completed"><span class="pulse-dot"></span>Færdig</span>`;
@@ -539,7 +581,7 @@ function render(){
       body = `<div class="scene-body"><div class="pause-tag util">Ingen optagelse — pause for hele crewet.</div></div>`;
     } else if(s.noActors){
       body = `<div class="scene-body">
-        <div class="no-actors-tag util">Ingen skuespillere/statister i denne scene.</div>
+        <div class="no-actors-tag util">Ingen skuespillere eller statister i denne scene.</div>
         ${s.propsNote?`<div class="props-note">${s.propsNote}</div>`:""}
         ${s.flag?`<div class="flag">⚠ ${s.flag}</div>`:""}
       </div>`;
@@ -574,7 +616,26 @@ function render(){
         ${body}
       </div>
     `;
-  }).join('');
+  }
+
+  const liveList = scenes.filter(s=>s.status==='inprocess');
+  const doneList = scenes.filter(s=>s.status==='completed');
+  const todoList = scenes.filter(s=>s.status!=='inprocess' && s.status!=='completed');
+
+  let scheduleHtml = "";
+  if(liveList.length){
+    scheduleHtml += `<div class="group-header live-group">Kører nu <span class="count">${liveList.length}</span></div>`;
+    scheduleHtml += liveList.map(renderScene).join('');
+  }
+  if(todoList.length){
+    scheduleHtml += `<div class="group-header todo-group">Mangler at blive filmet <span class="count">${todoList.length}</span></div>`;
+    scheduleHtml += todoList.map(renderScene).join('');
+  }
+  if(doneList.length){
+    scheduleHtml += `<div class="group-header done-group">Færdige scener <span class="count">${doneList.length}</span></div>`;
+    scheduleHtml += doneList.map(renderScene).join('');
+  }
+  document.getElementById('scheduleWrap').innerHTML = scheduleHtml;
 
   document.getElementById('rosterTable').innerHTML = `
     <tr><th>Bogstav</th><th>Rolle</th><th>Køn</th><th>Mødetid</th><th>Scene(r)</th><th>Status</th></tr>
